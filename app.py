@@ -91,6 +91,27 @@ if uploaded_file is not None:
                 "平均明度（明るさ）",
                 round(features["avg_v"], 1)
             )
+                        # 平均明度の判定
+            avg_v = features["avg_v"]
+
+            if avg_v < 70:
+                brightness_label = "非常に暗い"
+            elif avg_v < 110:
+                brightness_label = "やや暗い"
+            elif avg_v < 160:
+                brightness_label = "中程度の明るさ"
+            elif avg_v < 205:
+                brightness_label = "明るい"
+            else:
+                brightness_label = "非常に明るい"
+
+            st.write(f"**判定：{brightness_label}**")
+
+            st.caption(
+                "平均明度は0〜255の数値で表されます。"
+                "数値が高いほど画像全体が明るく、"
+                "低いほど暗いことを示します。"
+            )
 
             st.metric(
                 "平均彩度（鮮やかさ）",
