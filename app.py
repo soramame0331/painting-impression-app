@@ -80,3 +80,24 @@ if uploaded_file is not None:
 
         st.subheader("🎨 絵画から受ける印象")
         st.write(description)
+
+        if view_mode == "詳しく知りたい方":
+
+            st.subheader("🔍 画像解析の詳細")
+
+            st.write("画像から抽出した特徴量を表示します。")
+
+            st.metric(
+                "平均明度（明るさ）",
+                round(features["avg_v"], 1)
+            )
+
+            st.metric(
+                "平均彩度（鮮やかさ）",
+                round(features["avg_s"], 1)
+            )
+
+            st.write(
+                "主要色相：",
+                features["dominant_hue"] or "判定なし"
+            )
