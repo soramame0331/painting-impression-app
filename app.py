@@ -101,3 +101,10 @@ if uploaded_file is not None:
                 "主要色相：",
                 features["dominant_hue"] or "判定なし"
             )
+
+            st.caption(
+    "平均明度は画像全体の明るさ、"
+    "平均彩度は色の鮮やかさを表します。"
+    "主要色相は、画像内で比較的多く見られる色の系統です。"
+)
+
