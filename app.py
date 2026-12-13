@@ -118,6 +118,28 @@ if uploaded_file is not None:
                 round(features["avg_s"], 1)
             )
 
+                        # 平均彩度の判定
+            avg_s = features["avg_s"]
+
+            if avg_s < 51:
+                saturation_label = "非常に低い"
+            elif avg_s < 102:
+                saturation_label = "低い"
+            elif avg_s < 153:
+                saturation_label = "中程度"
+            elif avg_s < 204:
+                saturation_label = "高い"
+            else:
+                saturation_label = "非常に高い"
+
+            st.write(f"**判定：彩度が{saturation_label}**")
+
+            st.caption(
+                "平均彩度は0〜255の数値で表されます。"
+                "数値が高いほど色が鮮やかで、"
+                "低いほど灰色に近い色になります。"
+            )
+
             st.write(
                 "主要色相：",
                 features["dominant_hue"] or "判定なし"
