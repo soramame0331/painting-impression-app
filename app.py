@@ -15,6 +15,16 @@ st.set_page_config(
 )
 
 st.title("🎨 絵画印象分析アプリ")
+st.subheader("鑑賞スタイルを選択")
+
+view_mode = st.radio(
+    "絵画鑑賞の経験に合わせて選んでください",
+    [
+        "はじめての方",
+        "詳しく知りたい方"
+    ]
+)
+
 
 st.write(
     "絵画の画像を解析し、"
