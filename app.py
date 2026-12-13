@@ -1,4 +1,13 @@
-import streamlit  as st
+import streamlit as st
+import tempfile
+from pathlib import Path
+
+from painting_impression5 import (
+    extract_features,
+    analyze_impression,
+    load_rules,
+    load_combination_rules,
+)
 
 st.set_page_config(
     page_title="絵画印象分析アプリ",
@@ -18,10 +27,46 @@ uploaded_file = st.file_uploader(
 )
 
 if uploaded_file is not None:
+
     st.image(
         uploaded_file,
         caption="選択した絵画",
         use_container_width=True
     )
 
-    st.info("画像の解析機能は、次の段階で追加します。")
+    if st.button("印象を解析する"):
+
+        with st.spinner("画像を解析しています..."):
+
+            # アップロード画像を一時保存
+            with tempfile.TemporaryDirectory() as tmpdir:
+                image_path = Path(tmpdir) / uploaded_file.name
+
+                image_path.write_bytes(
+                    uploaded_file.getvalue()
+                )
+
+                # CSVを読み込む
+                rules = load_rules("taiou.csv")
+                combination_rules = load_combination_rules(
+                    "taiou_combination.csv"
+                )
+
+                # 画像解析
+                features = extract_features(image_path)
+
+                # 印象説明文を生成
+                (
+                    matched,
+                    words,
+                    selected,
+                    description,
+                    combination_rule,
+                ) = analyze_impression(
+                    features,
+                    rules,
+                    combination_rules,
+                )
+
+        st.subheader("🎨 絵画から受ける印象")
+        st.write(description)
