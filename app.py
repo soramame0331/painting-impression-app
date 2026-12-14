@@ -40,29 +40,29 @@ if page == "📖 鑑賞記録":
         st.info("まだ鑑賞記録がありません。")
     else:
 
-        for index, record in enumerate(st.session_state.analysis_history):
+     for index, record in enumerate(st.session_state.analysis_history):
 
-            with st.expander(record["image_name"]):
+            # 鑑賞記録で表示する名前
+            if "title" not in record:
+                record["title"] = record["image_name"]
 
-                # 記録した絵画を表示
-                if record.get("image_data"):
-                    st.image(
-                        record["image_data"],
-                        caption=record["image_name"],
-                        use_container_width=True
-                    )
+            with st.expander(record["title"]):
 
-                st.markdown("**🎨 画像解析による印象**")
-                st.write(record["description"])
-
-                st.markdown("**📝 あなたの感想**")
-                st.write(record["comment"])
+                new_title = st.text_input(
+                    "この絵画の名前を変更",
+                    value=record["title"],
+                    key=f"title_{index}"
+                )
 
                 if st.button(
-                    "🗑️ この記録を削除",
-                    key=f"delete_{index}"):
-                    st.session_state.analysis_history.pop(index)
-                    st.rerun()
+                    "名前を保存",
+                    key=f"save_title_{index}"
+                ):
+                    if new_title.strip():
+                        record["title"] = new_title.strip()
+                        st.rerun()
+                    else:
+                        st.warning("名前を入力してください。")
 
     st.stop()
 
@@ -110,12 +110,7 @@ if uploaded_file is not None:
         caption="選択した絵画",
         use_container_width=True
     )
-    image_title = st.text_input(
-        "この絵画に名前を付けてください",
-        value=Path(uploaded_file.name).stem,
-        key=f"title_{uploaded_file.name}"
-    )
-
+    
 
 
 
