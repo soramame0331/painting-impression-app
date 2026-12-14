@@ -227,6 +227,26 @@ if uploaded_file is not None:
             else:
                 st.warning("感想を入力してください.")
 
+                st.divider()
+
+        st.subheader("📝 比較して感じたこと・考えたこと")
+
+        st.write(
+            "自分が最初に感じた印象と、画像解析による説明文を"
+            "見比べて、気づいたことや考えたことを書いてください。"
+        )
+
+        comparison_comment = st.text_area(
+            "比較後の感想",
+            placeholder=(
+                "例：自分とは違う視点があり、"
+                "絵画の新しい特徴に気づきました。"
+            ),
+            height=120,
+            key="comparison_comment"
+        )
+        
+
         
         if st.button("📖 鑑賞記録に追加する"):
             if user_comment.strip():
