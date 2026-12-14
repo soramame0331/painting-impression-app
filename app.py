@@ -110,14 +110,26 @@ if uploaded_file is not None:
             placeholder="例：落ち着いた雰囲気を感じました。",
             height=120
         )
-
-        if st.button("感想を確認する"):
+        
+        if st.button("感想を比較する"):
             if user_comment.strip():
-                st.success("感想を入力できました。")
-                st.write(user_comment)
+
+                st.subheader("🔍 印象の比較")
+
+                col1, col2 = st.columns(2)
+
+                with col1:
+                    st.markdown("**🎨 画像解析による印象**")
+                    st.write(description)
+
+                with col2:
+                    st.markdown("**📝 あなたが感じた印象**")
+                    st.write(user_comment)
+
             else:
                 st.warning("感想を入力してください。")
 
+       
         if view_mode == "詳しく知りたい方":
 
             st.subheader("🔍 画像解析の詳細")
