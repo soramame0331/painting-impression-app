@@ -183,6 +183,20 @@ if uploaded_file is not None:
             else:
                 st.warning("感想を入力してください.")
 
+        
+        if st.button("📖 鑑賞記録に追加する"):
+            if user_comment.strip():
+                st.session_state.analysis_history.append({
+                    "image_name": result["image_name"],
+                    "description": description,
+                    "comment": user_comment.strip(),
+                })
+                st.success("鑑賞記録に追加しました！")
+            else:
+                st.warning("先に感想を入力してください。") 
+                
+                       
+
         if view_mode == "詳しく知りたい方":
 
             st.subheader("🔍 画像解析の詳細")
