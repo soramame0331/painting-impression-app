@@ -19,6 +19,26 @@ if "analysis_result" not in st.session_state:
     st.session_state.analysis_result = None
 
 st.title("🎨 絵画印象分析アプリ")
+if page == "📖 鑑賞記録":
+    st.title("📖 鑑賞記録")
+
+    st.write(
+        "これまでに解析した絵画と、"
+        "自分が書いた感想を振り返るページです。"
+    )
+
+    if not st.session_state.analysis_history:
+        st.info("まだ鑑賞記録がありません。")
+    else:
+        for record in st.session_state.analysis_history:
+            st.subheader(record["image_name"])
+            st.write("🎨 画像解析による印象")
+            st.write(record["description"])
+            st.write("📝 あなたの感想")
+            st.write(record["comment"])
+
+    st.stop()
+
 page = st.sidebar.radio(
     "メニュー",
     ["🎨 絵画の解析", "📖 鑑賞記録"]
