@@ -43,6 +43,13 @@ if page == "📖 鑑賞記録":
         for record in st.session_state.analysis_history:
 
             with st.expander(record["image_name"]):
+                # 記録した絵画を表示
+                if record.get("image_data"):
+                    st.image(
+                        record["image_data"],
+                        caption=record["image_name"],
+                        use_container_width=True
+                    )
 
                 st.markdown("**🎨 画像解析による印象**")
                 st.write(record["description"])
