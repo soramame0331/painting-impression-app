@@ -40,7 +40,7 @@ if page == "📖 鑑賞記録":
         st.info("まだ鑑賞記録がありません。")
     else:
 
-        for record in st.session_state.analysis_history:
+        for index, record in enumerate(st.session_state.analysis_history):
 
             with st.expander(record["image_name"]):
                 # 記録した絵画を表示
