@@ -73,7 +73,7 @@ if page == "📖 鑑賞記録":
             mime="text/csv"
         ) 
 
-     for index, record in enumerate(st.session_state.analysis_history):
+        for index, record in enumerate(st.session_state.analysis_history):
 
             # 鑑賞記録で表示する名前
             if "title" not in record:
