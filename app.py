@@ -18,6 +18,10 @@ st.set_page_config(
 if "analysis_result" not in st.session_state:
     st.session_state.analysis_result = None
 
+# 鑑賞記録を一時的に保存する
+if "analysis_history" not in st.session_state:
+    st.session_state.analysis_history = []
+
 st.title("🎨 絵画印象分析アプリ")
 page = st.sidebar.radio(
     "メニュー",
