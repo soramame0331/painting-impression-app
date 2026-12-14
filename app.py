@@ -258,6 +258,8 @@ if uploaded_file is not None:
                      "image_data": uploaded_file.getvalue(),
                         "description": description,
                        "comment": user_comment.strip(),
+                       "comparison_comment": comparison_comment.strip(),
+        
                      })
 
 
