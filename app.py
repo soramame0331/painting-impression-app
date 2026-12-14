@@ -191,10 +191,14 @@ if uploaded_file is not None:
         if st.button("📖 鑑賞記録に追加する"):
             if user_comment.strip():
                 st.session_state.analysis_history.append({
-                    "image_name": result["image_name"],
-                    "description": description,
-                    "comment": user_comment.strip(),
-                })
+                     "image_name": result["image_name"],
+                     "image_data": uploaded_file.getvalue(),
+                        "description": description,
+                       "comment": user_comment.strip(),
+                     })
+
+
+                
                 st.success("鑑賞記録に追加しました！")
             else:
                 st.warning("先に感想を入力してください。") 
