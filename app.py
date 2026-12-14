@@ -19,6 +19,11 @@ if "analysis_result" not in st.session_state:
     st.session_state.analysis_result = None
 
 st.title("🎨 絵画印象分析アプリ")
+page = st.sidebar.radio(
+    "メニュー",
+    ["🎨 絵画の解析", "📖 鑑賞記録"]
+)
+
 if page == "📖 鑑賞記録":
     st.title("📖 鑑賞記録")
 
@@ -39,10 +44,7 @@ if page == "📖 鑑賞記録":
 
     st.stop()
 
-page = st.sidebar.radio(
-    "メニュー",
-    ["🎨 絵画の解析", "📖 鑑賞記録"]
-)
+
 st.subheader("画像解析を通じて、絵画の印象を言葉にする。")
 
 st.write(
