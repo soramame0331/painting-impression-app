@@ -79,6 +79,12 @@ if page == "📖 鑑賞記録":
                 st.markdown("**📝 あなたの感想**")
                 st.write(record["comment"])
 
+                st.markdown("**💭 比較後に感じたこと・考えたこと**")
+                st.write(
+                    record.get("comparison_comment", "")
+                    or "記入なし"
+                )
+
                 # 個別削除
                 if st.button(
                     "🗑️ この記録を削除",
