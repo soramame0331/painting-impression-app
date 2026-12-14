@@ -43,6 +43,7 @@ if page == "📖 鑑賞記録":
         for index, record in enumerate(st.session_state.analysis_history):
 
             with st.expander(record["image_name"]):
+
                 # 記録した絵画を表示
                 if record.get("image_data"):
                     st.image(
@@ -56,6 +57,12 @@ if page == "📖 鑑賞記録":
 
                 st.markdown("**📝 あなたの感想**")
                 st.write(record["comment"])
+
+                if st.button(
+                    "🗑️ この記録を削除",
+                    key=f"delete_{index}"):
+                    st.session_state.analysis_history.pop(index)
+                    st.rerun()
 
     st.stop()
 
