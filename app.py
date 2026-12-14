@@ -203,12 +203,9 @@ if uploaded_file is not None:
 
         st.divider()
 
-        st.subheader("📝 あなたの感想")
+        st.subheader("📝 解析前にあなたが感じた印象")
 
-        st.write(
-            "絵画を見て感じたことや、"
-            "生成された説明文についての感想を自由に書いてください。"
-        )
+        st.write(user_comment)
 
 
         if st.button("感想を比較する"):
