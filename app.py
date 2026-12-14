@@ -39,12 +39,16 @@ if page == "📖 鑑賞記録":
     if not st.session_state.analysis_history:
         st.info("まだ鑑賞記録がありません。")
     else:
+
         for record in st.session_state.analysis_history:
-            st.subheader(record["image_name"])
-            st.write("🎨 画像解析による印象")
-            st.write(record["description"])
-            st.write("📝 あなたの感想")
-            st.write(record["comment"])
+
+            with st.expander(record["image_name"]):
+
+                st.markdown("**🎨 画像解析による印象**")
+                st.write(record["description"])
+
+                st.markdown("**📝 あなたの感想**")
+                st.write(record["comment"])
 
     st.stop()
 
