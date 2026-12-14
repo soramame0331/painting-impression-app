@@ -14,6 +14,10 @@ st.set_page_config(
     page_icon="🎨"
 )
 
+# 解析結果を一時的に記憶する
+if "analysis_result" not in st.session_state:
+    st.session_state.analysis_result = None
+
 st.title("🎨 絵画印象分析アプリ")
 st.subheader("画像解析を通じて、絵画の印象を言葉にする。")
 
@@ -59,6 +63,9 @@ if uploaded_file is not None:
         use_container_width=True
     )
 
+
+
+
     if st.button("印象を解析する"):
 
         with st.spinner("画像を解析しています..."):
@@ -93,6 +100,21 @@ if uploaded_file is not None:
                     combination_rules,
                 )
 
+                 # 解析結果を一時的に記憶
+                st.session_state.analysis_result = {
+                    "description": description,
+                    "features": features,
+                    "image_name": uploaded_file.name,
+                }
+
+            # 記憶した解析結果を取得
+    result = st.session_state.analysis_result
+
+    if result is not None:
+
+        description = result["description"]
+        features = result["features"]
+
         st.subheader("🎨 絵画から受ける印象")
         st.write(description)
 
@@ -108,10 +130,12 @@ if uploaded_file is not None:
         user_comment = st.text_area(
             "感想を入力",
             placeholder="例：落ち着いた雰囲気を感じました。",
-            height=120
+            height=120,
+            key="user_comment"
         )
-        
+
         if st.button("感想を比較する"):
+
             if user_comment.strip():
 
                 st.subheader("🔍 印象の比較")
@@ -127,9 +151,8 @@ if uploaded_file is not None:
                     st.write(user_comment)
 
             else:
-                st.warning("感想を入力してください。")
+                st.warning("感想を入力してください.")
 
-       
         if view_mode == "詳しく知りたい方":
 
             st.subheader("🔍 画像解析の詳細")
@@ -140,7 +163,7 @@ if uploaded_file is not None:
                 "平均明度（明るさ）",
                 round(features["avg_v"], 1)
             )
-                        # 平均明度の判定
+
             avg_v = features["avg_v"]
 
             if avg_v < 70:
@@ -167,7 +190,6 @@ if uploaded_file is not None:
                 round(features["avg_s"], 1)
             )
 
-                        # 平均彩度の判定
             avg_s = features["avg_s"]
 
             if avg_s < 51:
@@ -195,8 +217,6 @@ if uploaded_file is not None:
             )
 
             st.caption(
-    "平均明度は画像全体の明るさ、"
-    "平均彩度は色の鮮やかさを表します。"
-    "主要色相は、画像内で比較的多く見られる色の系統です。"
-)
-
+                "主要色相は、画像内の有彩色で"
+                "比較的多く見られる色の系統です。"
+            )
