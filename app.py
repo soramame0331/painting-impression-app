@@ -110,6 +110,12 @@ if uploaded_file is not None:
         caption="選択した絵画",
         use_container_width=True
     )
+    image_title = st.text_input(
+        "この絵画に名前を付けてください",
+        value=Path(uploaded_file.name).stem,
+        key=f"title_{uploaded_file.name}"
+    )
+
 
 
 
