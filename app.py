@@ -63,6 +63,29 @@ if page == "📖 鑑賞記録":
                         st.rerun()
                     else:
                         st.warning("名前を入力してください。")
+                                # 絵画画像を表示
+                if record.get("image_data"):
+                    st.image(
+                        record["image_data"],
+                        caption=record["title"],
+                        use_container_width=True
+                    )
+
+                # 画像解析による印象
+                st.markdown("**🎨 画像解析による印象**")
+                st.write(record["description"])
+
+                # 利用者自身の感想
+                st.markdown("**📝 あなたの感想**")
+                st.write(record["comment"])
+
+                # 個別削除
+                if st.button(
+                    "🗑️ この記録を削除",
+                    key=f"delete_{index}"
+                ):
+                    st.session_state.analysis_history.pop(index)
+                    st.rerun()
 
     st.stop()
 
