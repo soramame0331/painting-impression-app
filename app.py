@@ -140,6 +140,18 @@ if uploaded_file is not None:
 
     if st.button("印象を解析する"):
 
+        st.subheader("📝 まずは自分の印象を書いてみましょう")
+
+        st.write(
+        "画像解析の結果を見る前に、"
+        "絵画を見て感じたことを自由に書いてください。")
+
+        user_comment = st.text_area(
+        "あなたが感じた印象",
+        placeholder="例：静かで落ち着いた雰囲気を感じました。",
+        height=120,
+        key="user_comment")
+
         with st.spinner("画像を解析しています..."):
 
             # アップロード画像を一時保存
@@ -199,12 +211,6 @@ if uploaded_file is not None:
             "生成された説明文についての感想を自由に書いてください。"
         )
 
-        user_comment = st.text_area(
-            "感想を入力",
-            placeholder="例：落ち着いた雰囲気を感じました。",
-            height=120,
-            key="user_comment"
-        )
 
         if st.button("感想を比較する"):
 
