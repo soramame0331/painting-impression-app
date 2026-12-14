@@ -28,6 +28,10 @@ page = st.sidebar.radio(
     ["🎨 絵画の解析", "📖 鑑賞記録"]
 )
 
+import csv
+import io
+
+
 if page == "📖 鑑賞記録":
     st.title("📖 鑑賞記録")
 
@@ -39,6 +43,35 @@ if page == "📖 鑑賞記録":
     if not st.session_state.analysis_history:
         st.info("まだ鑑賞記録がありません。")
     else:
+
+            # 鑑賞記録をCSVに変換
+        output = io.StringIO()
+        writer = csv.writer(output)
+
+        writer.writerow([
+            "絵画名",
+            "元の画像ファイル名",
+            "画像解析による印象",
+            "解析前の感想",
+            "比較後の感想"
+        ])
+
+        for record in st.session_state.analysis_history:
+            writer.writerow([
+                record.get("title", record["image_name"]),
+                record["image_name"],
+                record["description"],
+                record["comment"],
+                record.get("comparison_comment", "")
+            ])
+
+        # CSVダウンロードボタン
+        st.download_button(
+            label="📥 鑑賞記録をダウンロード",
+            data=output.getvalue().encode("utf-8-sig"),
+            file_name="鑑賞記録.csv",
+            mime="text/csv"
+        ) 
 
      for index, record in enumerate(st.session_state.analysis_history):
 
