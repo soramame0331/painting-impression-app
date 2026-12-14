@@ -148,7 +148,10 @@ if uploaded_file is not None:
 
 
 
-    if st.button("印象を解析する"):
+    if st.button(
+        "印象を解析する",
+        disabled=not user_comment.strip()
+    ):
 
 
         with st.spinner("画像を解析しています..."):
@@ -245,7 +248,7 @@ if uploaded_file is not None:
             height=120,
             key="comparison_comment"
         )
-        
+
 
         
         if st.button("📖 鑑賞記録に追加する"):
