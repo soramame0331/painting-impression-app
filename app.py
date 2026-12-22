@@ -169,7 +169,7 @@ st.write(
 
 st.divider()
 
-st.subheader("鑑賞スタイルを選択")
+st.subheader("🎨 STEP 1：鑑賞スタイルを選択")
 
 view_mode = st.radio(
     "絵画鑑賞の経験に合わせて選んでください",
@@ -184,6 +184,10 @@ st.write(
     "絵画の画像を解析し、"
     "色彩や明るさから受ける印象を文章で説明します。"
 )
+
+st.divider()
+
+st.subheader("🖼️ STEP 2：絵画画像を選択")
 
 uploaded_file = st.file_uploader(
     "解析したい絵画を選択してください",
