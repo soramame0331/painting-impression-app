@@ -351,7 +351,7 @@ if uploaded_file is not None:
 
               st.write("画像から抽出した特徴量を表示します。")
 
-            st.metric(
+              st.metric(
                 "平均明度（明るさ）",
                 round(features["avg_v"], 1)
             )
