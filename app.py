@@ -22,6 +22,30 @@ if "analysis_result" not in st.session_state:
 if "analysis_history" not in st.session_state:
     st.session_state.analysis_history = []
 
+# スマートフォンでも見やすい文字サイズに調整
+st.markdown("""
+<style>
+/* アプリのタイトル */
+h1 {
+    font-size: 1.8rem !important;
+    line-height: 1.4 !important;
+}
+
+/* 大きな見出し */
+h2 {
+    font-size: 1.4rem !important;
+    line-height: 1.5 !important;
+}
+
+/* 小見出し */
+h3 {
+    font-size: 1.2rem !important;
+    line-height: 1.5 !important;
+}
+</style>
+""", unsafe_allow_html=True)
+
+
 st.title("🎨 絵画印象分析アプリ")
 page = st.sidebar.radio(
     "メニュー",
