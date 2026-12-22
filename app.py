@@ -202,7 +202,9 @@ if uploaded_file is not None:
         use_container_width=True
     )
     
-    st.subheader("📝 まずは自分の印象を書いてみましょう")
+    st.divider()
+
+    st.subheader("📝 STEP 3：自分の印象を記入")
 
     st.write(
         "画像解析の結果を見る前に、"
@@ -269,7 +271,9 @@ if uploaded_file is not None:
         description = result["description"]
         features = result["features"]
 
-        st.subheader("🎨 絵画から受ける印象")
+        st.divider()
+
+        st.subheader("🎨 STEP 4：画像解析による印象")
         st.write(description)
 
         st.divider()
@@ -283,7 +287,9 @@ if uploaded_file is not None:
 
             if user_comment.strip():
 
-                st.subheader("🔍 印象の比較")
+                st.divider()
+
+                st.subheader("🔍 STEP 5：印象を比較")
 
                 col1, col2 = st.columns(2)
 
@@ -300,7 +306,7 @@ if uploaded_file is not None:
 
                 st.divider()
 
-        st.subheader("📝 比較して感じたこと・考えたこと")
+                st.subheader("📝 STEP 6：比較して感じたこと・考えたこと")
 
         st.write(
             "自分が最初に感じた印象と、画像解析による説明文を"
@@ -317,7 +323,8 @@ if uploaded_file is not None:
             key="comparison_comment"
         )
 
-
+        st.divider()
+        st.subheader("📖 STEP 7：鑑賞記録に保存")
         
         if st.button("📖 鑑賞記録に追加する"):
             if user_comment.strip():
