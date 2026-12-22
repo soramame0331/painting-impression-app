@@ -347,9 +347,9 @@ if uploaded_file is not None:
 
         if view_mode == "詳しく知りたい方":
 
-            st.subheader("🔍 画像解析の詳細")
+            with st.expander("🔍 画像解析の詳細を見る"):
 
-            st.write("画像から抽出した特徴量を表示します。")
+              st.write("画像から抽出した特徴量を表示します。")
 
             st.metric(
                 "平均明度（明るさ）",
