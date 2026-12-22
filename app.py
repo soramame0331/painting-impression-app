@@ -167,6 +167,7 @@ st.write(
     "理解を深めることを目的としています。"
 )
 
+st.divider()
 
 st.subheader("鑑賞スタイルを選択")
 
