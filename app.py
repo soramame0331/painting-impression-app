@@ -349,66 +349,69 @@ if uploaded_file is not None:
 
             with st.expander("🔍 画像解析の詳細を見る"):
 
-              st.write("画像から抽出した特徴量を表示します。")
+                st.write("画像から抽出した特徴量を表示します。")
 
-              st.metric(
-                "平均明度（明るさ）",
-                round(features["avg_v"], 1)
-            )
+                # 平均明度
+                st.metric(
+                    "平均明度（明るさ）",
+                    round(features["avg_v"], 1)
+                )
 
-            avg_v = features["avg_v"]
+                avg_v = features["avg_v"]
 
-            if avg_v < 70:
-                brightness_label = "非常に暗い"
-            elif avg_v < 110:
-                brightness_label = "やや暗い"
-            elif avg_v < 160:
-                brightness_label = "中程度の明るさ"
-            elif avg_v < 205:
-                brightness_label = "明るい"
-            else:
-                brightness_label = "非常に明るい"
+                if avg_v < 70:
+                    brightness_label = "非常に暗い"
+                elif avg_v < 110:
+                    brightness_label = "やや暗い"
+                elif avg_v < 160:
+                    brightness_label = "中程度の明るさ"
+                elif avg_v < 205:
+                    brightness_label = "明るい"
+                else:
+                    brightness_label = "非常に明るい"
 
-            st.write(f"**判定：{brightness_label}**")
+                st.write(f"**判定：{brightness_label}**")
 
-            st.caption(
-                "平均明度は0〜255の数値で表されます。"
-                "数値が高いほど画像全体が明るく、"
-                "低いほど暗いことを示します。"
-            )
+                st.caption(
+                    "平均明度は0〜255の数値で表されます。"
+                    "数値が高いほど画像全体が明るく、"
+                    "低いほど暗いことを示します。"
+                )
 
-            st.metric(
-                "平均彩度（鮮やかさ）",
-                round(features["avg_s"], 1)
-            )
+                # 平均彩度
+                st.metric(
+                    "平均彩度（鮮やかさ）",
+                    round(features["avg_s"], 1)
+                )
 
-            avg_s = features["avg_s"]
+                avg_s = features["avg_s"]
 
-            if avg_s < 51:
-                saturation_label = "非常に低い"
-            elif avg_s < 102:
-                saturation_label = "低い"
-            elif avg_s < 153:
-                saturation_label = "中程度"
-            elif avg_s < 204:
-                saturation_label = "高い"
-            else:
-                saturation_label = "非常に高い"
+                if avg_s < 51:
+                    saturation_label = "非常に低い"
+                elif avg_s < 102:
+                    saturation_label = "低い"
+                elif avg_s < 153:
+                    saturation_label = "中程度"
+                elif avg_s < 204:
+                    saturation_label = "高い"
+                else:
+                    saturation_label = "非常に高い"
 
-            st.write(f"**判定：彩度が{saturation_label}**")
+                st.write(f"**判定：彩度が{saturation_label}**")
 
-            st.caption(
-                "平均彩度は0〜255の数値で表されます。"
-                "数値が高いほど色が鮮やかで、"
-                "低いほど灰色に近い色になります。"
-            )
+                st.caption(
+                    "平均彩度は0〜255の数値で表されます。"
+                    "数値が高いほど色が鮮やかで、"
+                    "低いほど灰色に近い色になります。"
+                )
 
-            st.write(
-                "主要色相：",
-                features["dominant_hue"] or "判定なし"
-            )
+                # 主要色相
+                st.write(
+                    "主要色相：",
+                    features["dominant_hue"] or "判定なし"
+                )
 
-            st.caption(
-                "主要色相は、画像内の有彩色で"
-                "比較的多く見られる色の系統です。"
-            )
+                st.caption(
+                    "主要色相は、画像内の有彩色で"
+                    "比較的多く見られる色の系統です。"
+                )
